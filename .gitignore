@@ -1,0 +1,15 @@
+# .git ignored build and local configuration
+.gradle/
+build/
+**/build/
+local.properties
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+.kanban/
+.factory/
+.sdk/
+dist/
+# untracked vendor source checkouts must be explicitly converted to pinned submodules/composites later
+libs/libpebble3/

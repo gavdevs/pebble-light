@@ -1,0 +1,15 @@
+schema: spec-driven
+context: |
+  Pebble Light is a GPL-3.0 Pebble companion for Light Phone III built with gavdevs/light-sdk. gavdevs/pebble-light is app owner; libpebble3 (coredevices at a pinned production SHA) remains GPL and is used in its adapter only, never in the MIT SDK.
+  :tool is Light UI only. :contracts is pure Kotlin. :adapter holds libpebble3 integration and store/api support. The app-facing SDK gains two explicitly reviewed extensions: connected-device (bondy/gatt/foreground lifecycle) and notification-forwarding (grant discovery, selects active posts, actions, RemoteInput/PendingIntent reply), not generic privileged God APIs.
+  Public store endpoints: both appstore-api.repebble.com and appstore-api.rebble.io with hardware query. Phone caches PBW and watch fetches via AppFetch; truthful states mean installed only when watch/locker confirms.
+  Firmware flash, health, calls, modem SMS, voice, calendar, music, Beeper/Matrix/chats and store accounts are excluded in v1. No rejection-avoidance: pairing may conclude unsupported/PIN-only/manual/adb-required, but cannot be silently bypassed.
+  LP3 UI remains monochrome, readable, wheel accessible and never requires browser-exclusive core work. Device tasks require actual watch + LP3 logs, not unit-test claims.
+rules:
+  proposal:
+    - Name repo, SDK change/ref, third-party license and specific hardware pathway.
+    - Make unsupported/failed/pending states part of acceptance and identify out of scope.
+  tasks:
+    - Implement only a committed accepted scope, no code scans or blind library bypasses.
+    - Separate host-verifiable artifacts from device/manual tasks. Never edit pinned requirements for convenience.
+    - Gate openspec validate --all --strict, tests, :tool:assembleDebug, adapter/license audit, and documented device checks with logs/artifact hash.
